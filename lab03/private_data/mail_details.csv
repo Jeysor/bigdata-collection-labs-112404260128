@@ -1,0 +1,587 @@
+﻿邮件ID,发件人,邮箱,主题,时间,正文,附件文件
+ZC0001_1z7NQAaM_yAu0GsAkOkZt10,Google,no-reply@accounts.google.com,安全提醒,昨天 16:53,"您的账号中添加了一个新的通行密钥
+	jiangenyao730jey@gmail.com
+如果您没有添加过通行密钥，则表示可能有人在使用您的账号。请立即检查您的账号并确保其安全。
+查看活动
+您也可以访问以下网址查看安全性活动：
+https://myaccount.google.com/notifications
+我们向您发送这封电子邮件，目的是让您了解关于您的 Google 账号和服务的重大变化。
+© 2026 Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA",
+ZC0027_ulPN7auM~Ccu0GsAs5TFV10,Google,noreply-accounts@google.com,您与“Claude”共享了一些 Google 账号数据,11/27,"掌控您的 Google 账号数据
+
+	3151972073@qq.com
+ 
+
+	
+
+我们向您发送这封邮件，是因为您于 11月27日14:47 使用 Google 账号登录了“Claude”。
+
+这封邮件总结了您共享的信息。目前，您无需采取任何措施。
+
+“Claude”收到了以下个人资料信息
+	
+J e y
+姓名和个人资料照片
+	
+3151972073@qq.com
+邮箱
+ 
+这封邮件涵盖您在 11月27日14:47 共享的信息
+如果想停止使用 Google 账号登录“Claude”，请前往您的 Google 账号。
+前往您的 Google 账号
+查看“Claude”的《隐私权政策》和《服务条款》，了解“Claude”会如何处理及保护您的数据。
+如果想删除您已与“Claude”共享的数据，请前往“Claude”。
+
+	
+使用 Google，安全加倍
+为了确保您的数据安全，Google 账号采用了先进的安全技术来保护您的隐私
+ 
+
+我们向您发送这封邮件，目的是让您了解关于您的 Google 账号和所用 Google 服务的重要变化。
+
+如果想停止收到此类邮件，您可以退订。
+
+即使退订此类邮件，您仍会继续收到安全提醒。
+
+© 2026 Google LLC 1600 Amphitheatre Parkway, Mountain View, CA 94043",
+ZC0026_G_LNg8WM~SYu0GsAK2WAr10,Apple,appleid@id.apple.com,Verify your Apple Account email address.,11/26,"Verify your Apple Account email address.
+
+You've chosen this email address for your Apple Account. To verify this email address belongs to you, enter the code below on the email verification page:
+
+100524
+
+This code will expire three hours after this email was sent.
+
+Why you received this email.
+Apple requires verification whenever an email address is selected for an Apple Account. Your Apple Account cannot be used until you verify it.
+
+If you did not make this request, you can ignore this email. No Apple Account will be created without verification.
+
+Apple Account | Support | Privacy Policy
+Copyright © 2026 One Apple Park Way, Cupertino, CA 95014, United States‎ All rights reserved.",
+ZC0027_eZDNuf~M~SYu0GsAOJ7~X10,The JetBrains team,news@jetbrains.com,Security update: Please update your JetBrains tools,11/26,"JETBRAINS‌  
+
+
+
+
+
+
+Java4Shell Vulnerability: Update Your JetBrains IDEs, ReSharper, .NET Tools, Toolbox App, and Gateway Now
+
+
+
+Summary
+
+A critical security issue named Java4Shell was identified in OpenJDK, the basis of JetBrains Runtime (JBR), which is bundled with all JetBrains IDEs, ReSharper, the JetBrains Toolbox App, and Gateway.
+
+The vulnerability is tracked as CVE-2026-114938 and presents the weakness CWE-787 (out-of-bounds write).
+
+If abused, the flaw may enable an attacker to crash the IDE or, in the worst case, execute code remotely on your machine. 
+
+Only IDEs running on x86-64 CPUs with AVX-512 VBMI support are exposed. ARM64, including Apple Silicon, is not affected.
+
+The IDE updates listed below mitigate the issue for every supported release line. We encourage all users to update to the latest versions.
+
+If you cannot update yet, a one-line VM option removes the exposure.
+
+You must update the Java runtimes that your projects use for builds, tests, and run configurations separately, as they are not covered by IDE updates.
+
+Details
+
+On November 17, 2026, Oracle and the OpenJDK project released fixes for CVE-2026-114938, a memory corruption vulnerability in the Base64 decoder of the HotSpot JVM. The issue was reported by Calif and is known as Java4Shell. 
+
+To decode Base64 faster, HotSpot uses an intrinsic routine on x86-64 CPUs that support AVX-512 VBMI. Malformed input makes this routine write past the end of a Java array and corrupt neighboring memory. The reporters demonstrated how this routine could be exploited to execute arbitrary code in several server-side Java applications. OpenJDK 17.0.6 and later, along with the 21, 25, and 27 lines, are affected across Java distributions. Oracle's Java SE 8 Performance Pack (8u511-perf and earlier) is also affected, while standard Java 8 and Java 11 builds are not.
+
+Every JetBrains IDE bundles JetBrains Runtime, which is based on OpenJDK. All current releases that bundle JBR 17 (17.0.6 and later), 21, or 25 are affected. This includes IntelliJ IDEA, PyCharm, WebStorm, PhpStorm, GoLand, Rider, CLion, RubyMine, RustRover, DataGrip, and the JetBrains HTTP Client CLI, as well as remote development backends.
+
+An IDE is exposed only if both of the following conditions are true: It runs on an x86-64 CPU with AVX-512 VBMI, such as Intel Xeon processors from Ice Lake onward, some tenth- and eleventh-generation Intel Core processors, or AMD processors based on Zen 4 or newer; and it decodes Base64 data controlled by an attacker, for example, data received from a network peer.
+
+At the time of publication, we are not aware of this vulnerability having been exploited against JetBrains IDEs.
+
+The updates listed below mitigate the issue by adding the -XX:-UseBASE64Intrinsics option to the default VM options of all JetBrains IDEs. The option turns off the vulnerable routine for every use of java.util.Base64 in the IDE process. Base64 decoding then falls back to the regular Java implementation, which may be slower. The option is accepted on every platform. The upstream fix is being integrated into JetBrains Runtime separately, and we will update this post when new runtime builds are available.
+
+The mitigation is included in the following IDE versions:
+
+
+
+IDE	2026.3	2026.2	2026.1	2025.3	2025.2
+CLion	2026.3.0.2	2026.2.5.1	2026.1.5.3	2025.3.6.4	2025.2.6.4
+DataGrip	2026.3.0.1	2026.2.7.1	2026.1.4.2	2025.3.6.2	2025.2.6.2
+DataSpell	—	—	2026.1.3.2	2025.3.3.2	2025.2.4.2
+Gateway	2026.3.0.1	2026.2.5.1	2026.1.4.1	2025.3.3.1	2025.2.6.1
+GoLand	2026.3.0.1	2026.2.5.1	2026.1.5.2	2025.3.5.3	2025.2.6.4
+IntelliJ IDEA	2026.3.0.1	2026.2.5.1	2026.1.5.2	2025.3.6.3	2025.2.6.5
+PhpStorm	2026.3.0.1	2026.2.5.1	2026.1.5.2	2025.3.6.3	2025.2.6.4
+PyCharm	2026.3.0.2	2026.2.5.1	2026.1.5.2	2025.3.6.3	2025.2.6.4
+Rider	2026.3.0.2	2026.2.5.1	2026.1.5.4	2025.3.6.4	2025.2.6.3
+RubyMine	2026.3.0.1	2026.2.5.1	2026.1.5.2	2025.3.6.3	2025.2.6.4
+RustRover	2026.3.1.1	2026.2.6.1	2026.1.4.2	2025.3.7.2	2025.2.6.2
+WebStorm	2026.3.0.1	2026.2.5.1	2026.1.5.2	2025.3.6.3	2025.2.6.4
+
+
+
+Toolbox App needs to be updated to 3.9.2.
+
+ReSharper needs to be updated to one of the following versions: 2026.3.0.2, 2026.2.5.1, 2026.1.5.4, 2025.3.5.4, or 2025.2.6.3.
+
+How to protect yourself
+
+Update your IDE. Download the latest version of your IDE from the JetBrains website or use the automatic update option in the Toolbox App or in Help | Check for Updates.
+
+If you cannot update yet, apply the workaround. Open Help | Edit Custom VM Options, add -XX:-UseBASE64Intrinsics on a new line, save the file, and restart the IDE. Do not use -XX:UseAVX=2 with JetBrains IDEs, even though some public advisories suggest it, as doing so will prevent JBR 25 from starting on ARM64.
+
+Update the Java runtimes used by your projects. The IDE update only covers the IDE process. Build and run processes that use a project JDK, such as Gradle and Maven daemons, tests, and run configurations, are not covered. Update those JDKs to your vendor's fixed build, for example, Oracle Java SE 17.0.21.1, 21.0.13.1, 25.0.5.1, or 27.0.1.1. Other vendors, including Eclipse Temurin and Amazon Corretto, use their own build numbers, so check the vendor advisory. Until you can update, you can start those JVMs with -XX:-UseBASE64Intrinsics as a workaround.
+
+Check your exposure and confirm the option is active. If you use Linux, you can see whether your CPU supports AVX-512 VMBI by following the instructions in the Affected products section of the Calif write-up. To confirm that a running IDE uses the option, run jcmd <pid> VM.flags. This is useful if you maintain a custom VM options file or run a remote development backend.
+
+The IDE updates and the workaround address only the vulnerability described above. We always recommend using the latest IDE version to benefit from other security updates.
+
+
+
+Learn more
+
+
+
+Kind regards,
+The JetBrains team
+
+Code your way. Ship with confidence.
+
+
+
+
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Mail preferences  |   Unsubscribe  |   Privacy notice
+
+
+
+You have received this email because you are a JetBrains customer.
+
+Our mailing address: JetBrains s.r.o., Na Hřebenech II 1718/8, 14000 Prague 4, Czech Republic",
+ZC0026_vlfNcDaM9iku0GsA_Bu2H10,Discord,notifications@discord.com,Discord 政策更新,11/26,"我们想告知您，我们正在更新《服务条款》《隐私政策》及《付费服务条款》。这些更新反映了我们的业务和服务发展情况，应对了适用法律的变更，并就您对我们服务的使用，以及您可对我们抱有的期望，提供了更清晰的说明。
+
+这些变更将于 2026 年 12 月 15 日生效，并自该日期起，使用我们的服务将受更新后的政策约束。
+
+建议您完整查看更新后的条款和政策。我们还在此处的公告中总结了重要变更。如果您不同意更新后的条款，您可以随时选择停止使用我们的服务，并删除您的 Discord 账号。
+
+我们希望 Discord 能让用户围绕游戏乐趣建立有意义的联系，正是您的支持，让这一目标成为了可能。非常感谢！
+
+Discord
+由 Discord 发送 • 查看我们的博客 • @discord
+
+
+444 De Haro Street, Suite 200, San Francisco, CA 94107",
+ZC0022_A~rNouSM8ywu0GsALubXN10,Google Gemini,google-gemini-noreply@google.com,Gemini 应用的重要更新,11/22,"J e y，你好！
+我们正在更新 Gemini 应用中的隐私设置，旨在让你能更好地控制自己的数据，同时帮助提高 Gemini 的安全性。我们将在未来几周内开始推出这些变更。
+•	有何变化：目前，“保留活动记录”设置决定了对话记录的保存时长，以及这些记录是否会用于训练生成式 AI 模型。在未来几周内，我们将用两项新设置取代“保留活动记录”。通过第一项设置，你可以控制历史记录的保存时长。通过第二项设置，你可以单独决定是否允许将对话内容（包括文字和附件）用于训练生成式 AI 模型。这项调整实施后，你将能够在保留历史记录的同时，单独控制是否将对话内容用于训练生成式 AI 模型。如果关闭“历史记录”设置，你今后与 Gemini 的对话将会保存约 2 个月，并在人工审核员的协助下，用于回复你、处理你的反馈，以及保护 Google、Google 用户和公众。
+•	此变更对你的账号有何影响：如果变更生效时你的“保留活动记录”设置处于关闭状态，则两项新设置都将处于关闭状态。如果变更生效时你的“保留活动记录”设置处于开启状态，则两项新设置都将处于开启状态。
+•	哪些方面会保持不变：你仍可随时更改历史记录的保存时长、选择自动删除期限，以及查看或手动删除历史记录。和以前一样，默认情况下，Google 不会使用你的音频或 Gemini Live 录制内容来改进 Google 服务。你可以随时在“设置”中更改此设置。
+如需了解详情，请参阅《Gemini 应用隐私权声明》和《Gemini 应用隐私信息中心》。
+谢谢！
+Gemini 团队
+
+© 2026 Google LLC
+1600 Amphitheatre Parkway,
+Mountain View, CA 94043
+我们向你发送这封重要服务通知，目的是让你了解关于 Gemini 的重大变化。",
+ZC0022_mHHNFFKM8C8u0GsA8dHpm10,Microsoft 帐户团队,account-security-noreply@accountprotection.microsoft.com,你的一次性代码,11/22,"3151972073@qq.com，你好!
+
+我们已收到你要求获得 Microsoft 帐户所用的一次性代码的申请。
+
+你的一次性代码为: 189046
+
+仅在官方网站或应用上输入此代码。不要与任何人共享。我们绝不会在官方平台之外索要它。
+
+谢谢，
+Microsoft 帐户团队
+隐私声明: https://go.microsoft.com/fwlink/?LinkId=521839
+Microsoft Corporation, One Microsoft Way, Redmond, WA 98052",
+ZC0015__RTNuf~MCNcu0WoAhDdnC10,autodl,autodl@mail.autodl.com,AutoDL重要通知,11/15,"AutoDL重要通知	
+
+		
+
+
+尊敬的 AutoDL 炼丹师：
+
+来自AutoDL算力云，您的验证码为：119879，该验证码5分钟内有效，请勿泄露于他人
+
+此致
+
+AutoDL 团队敬上
+
+
+
+此电子邮件地址无法接收回复。如有疑问请微信联系客服:",
+ZC0014_b4bNpuCMCdYu0WoAGXdRa10,Microsoft 帐户团队,account-security-noreply@accountprotection.microsoft.com,你的一次性代码,11/14,"3151972073@qq.com，你好!
+
+我们已收到你要求获得 Microsoft 帐户所用的一次性代码的申请。
+
+你的一次性代码为: 206107
+
+仅在官方网站或应用上输入此代码。不要与任何人共享。我们绝不会在官方平台之外索要它。
+
+谢谢，
+Microsoft 帐户团队
+隐私声明: https://go.microsoft.com/fwlink/?LinkId=521839
+Microsoft Corporation, One Microsoft Way, Redmond, WA 98052",
+ZC0011_ulPNvviMBdou0WoAZbw8I10,DeepSeek,support@sc.mail.deepseek.com,DeepSeek 验证码,11/11,"你好，3151972073@qq.com
+你的邮箱验证码为：
+153032
+60分钟内有效，请勿向他人泄漏
+
+© 2026 DeepSeek. All Rights Reserved.
+
+
+点击这里取消订阅
+click to unsubscribe",
+ZL0001_H_bNOnyMF8gu0WoAPfBOM10,Cursor,no-reply@cursor.sh,登录 Cursor,11/1,"登录到 Cursor
+
+
+ 
+
+
+您请求登录 Cursor。您的一次性验证码是：
+
+
+ 
+
+
+449214
+
+
+ 
+
+
+
+
+
+ 
+
+
+此验证码将在 10 分钟后过期。
+
+
+ 
+
+
+如果您没有请求登录 Cursor，您可以放心忽略此邮件。可能是其他人误输入了您的邮箱地址。",
+ZL0001_zybNJWOMF8gu0WoAQeeP610,Cursor,no-reply@cursor.sh,登录 Cursor,11/1,"登录到 Cursor
+
+
+ 
+
+
+您请求登录 Cursor。您的一次性验证码是：
+
+
+ 
+
+
+201803
+
+
+ 
+
+
+
+
+
+ 
+
+
+此验证码将在 10 分钟后过期。
+
+
+ 
+
+
+如果您没有请求登录 Cursor，您可以放心忽略此邮件。可能是其他人误输入了您的邮箱地址。",
+ZL0001_zifNJWOMF8gu0WoAPglI~10,Cursor,no-reply@cursor.sh,登录 Cursor,11/1,"登录到 Cursor
+
+
+ 
+
+
+您请求登录 Cursor。您的一次性验证码是：
+
+
+ 
+
+
+857645
+
+
+ 
+
+
+
+
+
+ 
+
+
+此验证码将在 10 分钟后过期。
+
+
+ 
+
+
+如果您没有请求登录 Cursor，您可以放心忽略此邮件。可能是其他人误输入了您的邮箱地址。",
+ZC0031_A~rNxoCMF8gu0WoAIs2G710,The JetBrains team,news@jetbrains.com,Security update: Compromised eMudhra Certificates,10/31,"JETBRAINS‌  
+
+
+
+
+
+
+Hello there,
+
+
+The private keys of eight eMudhra intermediate certificates have been compromised. An attacker on your network could use them to impersonate websites and services that JetBrains tools connect to.
+
+We’ve released fixes for JetBrains IDEs, ReSharper, .NET tools, the Toolbox App, and Gateway. Operating system updates don’t protect against this issue, because these tools use their own trust store. 
+
+At the time of publishing, we are not aware of any exploitation of this issue against JetBrains users. We strongly recommend that everyone in your organization update immediately:
+
+
+IDEs and Gateway: Update to the latest bugfix release for your version. Patches are available for 2025.2 and newer; versions 2025.1 and earlier will not receive updates.
+ReSharper and .NET tools: Update to the latest version of 2025.3 or above.
+Toolbox App: Update to version 3.8.2 or 3.9.1.
+
+The blog post lists the exact fixed version for each product and explains what to do if you can’t update right away.
+
+
+
+Read the security update →
+
+
+
+
+
+
+Kind regards,
+The JetBrains team
+
+Code your way. Ship with confidence.
+
+
+
+
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Mail preferences  |   Unsubscribe  |   Privacy notice
+
+
+
+You have received this email because you are a JetBrains customer.
+
+Our mailing address: JetBrains s.r.o., Na Hřebenech II 1718/8, 14000 Prague 4, Czech Republic",
+ZC0028_PtfNPHqMEM8u0WoAw2bMv10,IEEE Confirmation,no-reply@em3009.ieee.org,Your New IEEE Account,10/28,"Your IEEE Account.
+
+Dear Jiang yao,
+Your IEEE Account has been created using the e-mail address:
+3151972073@qq.com
+
+Your IEEE Account provides access to a variety of online services, depending on your membership and subscription status.
+
+Explore IEEE websites or Sign In with your IEEE Account to see what IEEE services are available to you.
+
+If you have questions about this mailing, or need assistance, please direct your inquiries to the IEEE Contact Center. Replies to this message do not reach IEEE.
+
+IEEE Contact Center
+Email: contactcenter@ieee.org
+Phone: +1 800 678 4333 (US and Canada), +1 732 981 0060 (Worldwide)
+Business hours: Sunday 8:00 p.m. through Friday 4:30 p.m. ET
+
+Please visit our IEEE Support Center where you may find the answers to your question. You can update your account settings in your profile anytime.
+	
+	
+	
+	
+	
+
+
+Website | Nondiscrimination Policy | IEEE Ethics Reporting | IEEE Privacy Policy | Terms
+© Copyright 2026 IEEE – All rights reserved.",
+ZC0028_2zLNP3mMEM8u0WoAyhT1F10,IEEE Contact Center,no-reply@em717.ieee.org,Your IEEE Verification Code,10/28,"Your IEEE Verification Code is 538907.
+
+This code will expire in 10 minutes.
+
+If you have not requested this code or have any questions about this email, or need assistance, please direct your questions to the IEEE Contact Center.
+
+
+If you have questions about this mailing, or need assistance, please direct your inquiries to the IEEE Contact Center. Replies to this message do not reach IEEE.
+
+IEEE Contact Center
+Email: contactcenter@ieee.org
+Phone: +1 800 678 4333 (US and Canada), +1 732 981 0060 (Worldwide)
+Business hours: Sunday 8:00 p.m. through Friday 4:30 p.m. ET
+
+Please visit our IEEE Support Center where you may find the answers to your question. You can update your account settings in your profile anytime.
+	
+	
+	
+	
+	
+
+
+Website | Nondiscrimination Policy | IEEE Ethics Reporting | IEEE Privacy Policy | Terms
+© Copyright 2024 IEEE – All rights reserved.",
+ZC0021_DOXNEVeMKfYu0WoAAL2gG10,Brent from PhpStorm,phpstorm-support@jetbrains.com,[Action Required] Install the latest PHP security patches,10/21,"JETBRAINS‌ IDEs  |  PhpStorm
+
+
+
+
+
+
+Hello there,
+
+Earlier today, two critical security issues in PHP were disclosed.
+
+Fixes are already live across all supported versions. Because of the severity of these issues, we’re spreading the word so you can patch your environments right away. If you have any projects running unpatched PHP versions, please update them as soon as you can.
+
+You can read all the details on the PHP blog.
+
+
+
+Read more
+
+
+
+Stay safe,
+Brent from PhpStorm
+
+JetBrains
+Code your way. Ship with confidence.
+
+
+
+
+
+
+	
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Mail preferences  |   Unsubscribe  |   Privacy notice
+
+
+
+You have received this email because you are a JetBrains PhpStorm customer, are using or have recently finished your free trial of PhpStorm, have used PhpStorm in the past three months, or are subscribed to PhpStorm news.
+
+Our mailing address: JetBrains s.r.o., Na Hřebenech II 1718/8, 14000 Prague 4, Czech Republic",
+ZC0014_7wbNeT~MP~Au0WoA1PvwA10,GitHub,noreply@github.com,[GitHub] Cursor is requesting updated permissions,10/14,"Updated Permissions Request
+
+The GitHub App Cursor is requesting additional access to your account.
+
+Hello there!
+
+You’re receiving this email because the GitHub App Cursor, which is currently installed on your Jeysor-730 account, has updated its permissions and is requesting additional access.
+
+Review permission request to accept or ignore this change
+
+You may choose to ignore this request. If you do, Cursor will retain its current permissions.
+
+You can view pending requests by viewing your Apps settings page. If you run into problems, please contact support.
+
+Link not working? Paste the following link into your browser:
+https://github.com/settings/installations/142022725/permissions/update
+
+Thanks!",
+ZC0013_MNnNcTeMPOMu0WoAZuf0x10,GitHub,noreply@github.com,[GitHub] Cursor is requesting updated permissions,10/13,"Updated Permissions Request
+
+The GitHub App Cursor is requesting additional access to your account.
+
+Hello there!
+
+You’re receiving this email because the GitHub App Cursor, which is currently installed on your JiangSir-730 account, has updated its permissions and is requesting additional access.
+
+Review permission request to accept or ignore this change
+
+You may choose to ignore this request. If you do, Cursor will retain its current permissions.
+
+You can view pending requests by viewing your Apps settings page. If you run into problems, please contact support.
+
+Link not working? Paste the following link into your browser:
+https://github.com/settings/installations/142022725/permissions/update
+
+Thanks!",
+ZC0012_P9bNUReMPeIu0WoAxYVkL10,GitHub,noreply@github.com,[GitHub] Devin.ai Integration is requesting updated permissions,10/12,"Updated Permissions Request
+
+The GitHub App Devin.ai Integration is requesting additional access to your account.
+
+Hello there!
+
+You’re receiving this email because the GitHub App Devin.ai Integration, which is currently installed on your JiangSir-730 account, has updated its permissions and is requesting additional access.
+
+Review permission request to accept or ignore this change
+
+You may choose to ignore this request. If you do, Devin.ai Integration will retain its current permissions.
+
+You can view pending requests by viewing your Apps settings page. If you run into problems, please contact support.
+
+Link not working? Paste the following link into your browser:
+https://github.com/settings/installations/142061328/permissions/update
+
+Thanks!",
+ZC0010_I8rNQwWMOOcu0WoAazMkQ10,GitHub,noreply@github.com,[GitHub] A first-party GitHub OAuth application has been added to your account,10/10,"Hey JiangSir-730!
+
+A first-party GitHub OAuth application (GitHub Copilot IDE Plugin) with repo and workflow scopes was recently authorized to access your account.
+Visit https://github.com/settings/connections/applications/Ov23liV9UpD7Rnfnskm3 for more information.
+
+To see this and other security events for your account, visit https://github.com/settings/security-log
+
+If you run into problems, please contact support by visiting https://github.com/contact
+
+Thanks,
+The GitHub Team",
+ZC0009_Q6rNntiMOeYu0WoA5uJnT10,Cline,welcome@workos-mail.com,验证您的邮箱地址,10/9,"验证您的邮箱
+
+
+ 
+
+
+我们需要验证您的邮箱地址 3151972073@qq.com，然后您才能访问您的账户。请在您打开的浏览器窗口中输入下方的验证码。
+
+
+ 
+
+
+332306
+
+
+ 
+
+
+
+
+
+ 
+
+
+此验证码将在 15 分钟后过期。 由 WorkOS 代表 Cline 发送的邮件。
+
+
+ 
+
+
+如果您没有注册 Cline，可以放心忽略此邮件。可能是其他人误输入了您的邮箱地址。",
